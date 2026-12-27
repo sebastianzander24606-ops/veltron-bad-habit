@@ -1,458 +1,335 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAD HABIT | VELTRON GAMING</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090c">
+<title>BAD HABIT — VELTRON GAMING</title>
 <style>
-:root {
-  --red:#ed252e;
-  --gold:#e5b94f;
-  --black:#09090d;
-  --panel:#17171f;
-}
+:root{--bg:#09090c;--panel:#151318;--panel2:#201a20;--red:#e52c3d;--red2:#8d1425;--gold:#e7bd68;--gold2:#fff0bd;--muted:#a99da2;--line:#57434a}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at top,#351015 0%,#111016 48%,#050507 100%);
-  color:white;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-  text-align:center;
-}
-header{padding:22px 10px 12px}
-.brand{
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:5px;
-  font-weight:bold;
-}
-h1{
-  margin:7px 0 0;
-  font-size:clamp(38px,10vw,62px);
-  font-weight:1000;
-  font-style:italic;
-  letter-spacing:2px;
-  color:#fff;
-  text-shadow:3px 3px 0 #9c111b,0 0 25px #e5223266;
-}
-.subtitle{
-  color:#aaa;
-  font-size:10px;
-  letter-spacing:4px;
-  margin-top:4px;
-}
-.game{
-  max-width:540px;
-  margin:12px auto;
-  padding:12px;
-}
-.stats{
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:12px;
-}
-.stat{
-  flex:1;
-  background:#17171f;
-  border:1px solid #49404a;
-  border-radius:10px;
-  padding:10px 4px;
-}
-.stat small{
-  display:block;
-  color:#aaa;
-  font-size:10px;
-  letter-spacing:1px;
-}
-.stat strong{
-  display:block;
-  color:var(--gold);
-  font-size:18px;
-  margin-top:5px;
-}
-.machine{
-  padding:9px;
-  border:3px solid #9b2530;
-  border-radius:15px;
-  background:linear-gradient(145deg,#2c1017,#08080c 65%);
-  box-shadow:0 0 25px #e21c3033,inset 0 0 20px #000;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:5px;
-}
-.cell{
-  aspect-ratio:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:8px;
-  background:linear-gradient(145deg,#302b32,#15131a);
-  border:1px solid #51434a;
-  font-size:clamp(23px,6.5vw,36px);
-  box-shadow:inset 0 0 8px #000;
-  transition:transform .2s,opacity .2s;
-}
-.cell.win{
-  background:linear-gradient(145deg,#6a171e,#271016);
-  border:2px solid var(--gold);
-  transform:scale(.94);
-  box-shadow:0 0 15px #e7b94f99;
-}
-.cell.wild{color:var(--gold)}
-.cell.scatter{color:#ff5555}
-.message{
-  min-height:42px;
-  padding:13px 5px 5px;
-  color:var(--gold);
-  font-size:14px;
-  font-weight:bold;
-}
-.controls{
-  margin-top:14px;
-  padding:14px;
-  border-radius:13px;
-  background:#17171f;
-  border:1px solid #39333b;
-}
-.betrow{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:15px;
-  margin-bottom:13px;
-}
-.betrow button{
-  width:40px;
-  height:36px;
-  border-radius:8px;
-  border:1px solid #62505a;
-  color:white;
-  background:#29232b;
-  font-size:20px;
-}
-.betvalue{
-  min-width:90px;
-  color:var(--gold);
-  font-weight:bold;
-}
-.spin{
-  width:100%;
-  border:0;
-  border-radius:11px;
-  padding:17px;
-  background:linear-gradient(180deg,#f04443,#a70f20);
-  color:white;
-  font-size:20px;
-  font-weight:1000;
-  letter-spacing:2px;
-  box-shadow:0 5px 0 #680b17,0 0 18px #ed252e55;
-}
-.spin:disabled{opacity:.5}
-.secondary{
-  margin-top:12px;
-  display:flex;
-  gap:8px;
-}
-.secondary button{
-  flex:1;
-  background:#29232b;
-  border:1px solid #55434b;
-  color:white;
-  border-radius:8px;
-  padding:11px 5px;
-}
-.rules{
-  color:#aaa;
-  font-size:11px;
-  line-height:1.6;
-  margin:18px 5px;
-}
-footer{
-  color:#665d61;
-  font-size:10px;
-  letter-spacing:2px;
-  padding:12px;
-}
-@keyframes pulse{
-  50%{box-shadow:0 0 25px #e5b94f99}
-}
-.cell.win{animation:pulse .5s infinite}
+body{margin:0;color:#f8f3f0;background:radial-gradient(ellipse at 50% 12%,#43131c 0,#1d1016 28%,#0a090d 67%,#050507 100%);font-family:Inter,system-ui,-apple-system,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(128deg,transparent 0 42px,#ffffff08 43px,transparent 44px 86px),radial-gradient(circle at 15% 30%,#e52c3d 0 1px,transparent 2px);background-size:auto,34px 34px}
+button{font:inherit;cursor:pointer}
+.app{width:min(100%,560px);margin:auto;padding:calc(14px + env(safe-area-inset-top)) 13px calc(22px + env(safe-area-inset-bottom));position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2.8px}
+.pill{border:1px solid #75414a;border-radius:30px;padding:6px 9px;color:#ff9ba4;font-size:9px;letter-spacing:1.5px}
+.pill i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff4656;margin-right:6px;box-shadow:0 0 8px #ff4656}
+.hero{text-align:center;padding:17px 0 12px}
+.kicker{font-size:9px;letter-spacing:5px;color:var(--gold);font-weight:900}
+h1{font-size:clamp(46px,12vw,68px);font-weight:1000;font-style:italic;letter-spacing:-2.8px;line-height:.95;margin:7px 0 0;text-shadow:0 3px 0 #7b101e,0 8px 26px #e52c3d66}
+.tagline{font-size:9px;letter-spacing:5px;color:#c7b9bd;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.stat{background:linear-gradient(145deg,#241d24,#110f14);border:1px solid #5b444c;border-radius:11px;padding:10px 4px;text-align:center;box-shadow:inset 0 1px #ffffff12,0 7px 18px #0007}
+.stat label{display:block;color:#b8aab0;font-size:8px;letter-spacing:1.5px;font-weight:800}
+.stat strong{display:block;color:var(--gold);font-size:18px;margin-top:4px;font-variant-numeric:tabular-nums}
+.machine{padding:8px;border-radius:17px;background:linear-gradient(145deg,#c18b48,#8f1b2b 18%,#45111d 48%,#171016 80%,#9b6937);box-shadow:0 0 0 1px #f4d18a88,0 0 30px #e52c3d38,0 18px 34px #000b}
+.machine-inner{border:1px solid #d5ad6577;border-radius:11px;padding:7px;background:radial-gradient(ellipse at 50% 0,#34202a,#0b0a0e 72%);box-shadow:inset 0 0 24px #000}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.tile{position:relative;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:8px;border:1px solid #66525a;background:linear-gradient(145deg,#40343c,#211a22 58%,#120f14);box-shadow:inset 0 1px #ffffff24,inset 0 -7px 12px #0009,0 2px 3px #0008;transition:transform .18s,filter .18s}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#fff2,transparent 38%);pointer-events:none}
+.tile svg{width:77%;height:77%;filter:drop-shadow(0 4px 3px #000b);z-index:1}
+.tile.wild{background:linear-gradient(145deg,#80602c,#342312 75%);border-color:#e8c06a}
+.tile.scatter{background:linear-gradient(145deg,#772634,#2d101a 75%);border-color:#ef6974}
+.tile.win{border:2px solid #ffe4a0;filter:brightness(1.45);transform:scale(.93);box-shadow:0 0 15px #f6c96dcc,inset 0 0 15px #f6c96d77;animation:glow .42s infinite alternate}
+.tile.fall{animation:fall .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes glow{to{filter:brightness(1.9);box-shadow:0 0 24px #ffe2a0}}
+@keyframes fall{from{transform:translateY(-34px);opacity:.2}to{transform:translateY(0);opacity:1}}
+.message{min-height:44px;display:grid;place-items:center;text-align:center;padding:8px 4px;color:var(--gold2);font-weight:900;font-size:12px;letter-spacing:.5px;text-shadow:0 0 12px #e7bd6855}
+.controls{background:linear-gradient(145deg,#211b22,#100e13);border:1px solid #59454d;border-radius:14px;padding:13px;box-shadow:0 12px 28px #0008}
+.betrow{display:flex;align-items:center;justify-content:center;gap:17px;margin-bottom:12px}
+.betrow button{width:39px;height:36px;border-radius:9px;border:1px solid #74545d;background:linear-gradient(#3a3038,#211a22);color:white;font-size:21px}
+.betlabel{min-width:105px;text-align:center;color:var(--gold);font-size:14px;font-weight:900;letter-spacing:1px}
+.spin{width:100%;padding:16px 10px;border:1px solid #ff8790;border-radius:11px;background:linear-gradient(180deg,#ff4a59,#d91c32 58%,#940e21);box-shadow:0 5px 0 #5e0b19,0 9px 22px #ed263844,inset 0 1px #ffffff66;color:white;font-size:20px;font-weight:1000;letter-spacing:4px;text-shadow:0 2px 2px #760b19}
+.spin:active{transform:translateY(3px);box-shadow:0 2px 0 #5e0b19}
+.spin:disabled{opacity:.55}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.actions button{padding:11px 5px;border:1px solid #5b4850;border-radius:9px;background:linear-gradient(#302831,#201a22);color:#e9dfe2;font-size:10px;font-weight:850;letter-spacing:.6px}
+.foot{display:flex;justify-content:space-between;gap:8px;margin:11px 2px 0;color:#9e9097;font-size:9px;letter-spacing:1px}
+.foot button{border:0;background:none;color:var(--gold);font-size:10px;text-decoration:underline}
+.rules{display:none;margin-top:10px;padding:12px;border:1px solid #57434a;border-radius:10px;background:#171318;color:#c6b8bd;font-size:11px;line-height:1.65}
+.rules.show{display:block}
+@media(min-width:480px){.app{padding-top:24px}.tile{border-radius:10px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">VELTRON GAMING PRESENTS</div>
+<main class="app">
+ <div class="nav"><span>VELTRON / ORIGINALS</span><span class="pill"><i></i>DEMO MODE</span></div>
+ <header class="hero">
+  <div class="kicker">VELTRON GAMING PRESENTS</div>
   <h1>BAD HABIT</h1>
-  <div class="subtitle">PLAY DIRTY. WIN BIG.</div>
-</header>
-
-<main class="game">
-  <section class="stats">
-    <div class="stat">
-      <small>BALANCE</small>
-      <strong id="balance">1000</strong>
-    </div>
-    <div class="stat">
-      <small>LAST WIN</small>
-      <strong id="lastwin">0</strong>
-    </div>
-    <div class="stat">
-      <small>MULTIPLIER</small>
-      <strong id="multiplier">1x</strong>
-    </div>
-  </section>
-
-  <section class="machine">
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <div class="message" id="message">BEREIT FÜR BAD HABIT?</div>
-
-  <section class="controls">
-    <div class="betrow">
-      <button id="minus">−</button>
-      <div class="betvalue">BET: <span id="bet">10</span></div>
-      <button id="plus">+</button>
-    </div>
-    <button class="spin" id="spin">SPIN</button>
-    <div class="secondary">
-      <button id="auto">AUTOPLAY: AUS</button>
-      <button id="reset">RESET CREDITS</button>
-    </div>
-  </section>
-
-  <div class="rules">
-    6 × 5 CLUSTER SLOT · 8 ODER MEHR GLEICHE SYMBOLE GEWINNEN.<br>
-    WILD ersetzt normale Symbole. 4 SCATTER lösen Freispiele aus.<br>
-    Gewinne werden durch Kaskaden weitergespielt.<br>
-    <b>Nur virtuelle Credits. Keine Echtgeldfunktion.</b>
+  <div class="tagline">PLAY DIRTY. WIN BIG.</div>
+ </header>
+ <section class="stats">
+  <div class="stat"><label>BALANCE</label><strong id="balance">1.000</strong></div>
+  <div class="stat"><label>LETZTER GEWINN</label><strong id="lastwin">0</strong></div>
+  <div class="stat"><label>MULTIPLIKATOR</label><strong id="multiplier">1×</strong></div>
+ </section>
+ <section class="machine">
+  <div class="machine-inner"><div class="grid" id="grid" aria-label="6 mal 5 Spielfeld"></div></div>
+ </section>
+ <div class="message" id="message" aria-live="polite">BEREIT? DRÜCK AUF SPIN.</div>
+ <section class="controls">
+  <div class="betrow">
+   <button id="minus" aria-label="Einsatz verringern">−</button>
+   <div class="betlabel">EINSATZ <span id="bet">10</span></div>
+   <button id="plus" aria-label="Einsatz erhöhen">+</button>
   </div>
+  <button class="spin" id="spin">SPIN</button>
+  <div class="actions">
+   <button id="auto">AUTOPLAY: AUS</button>
+   <button id="reset">DEMO-CREDITS RESET</button>
+  </div>
+ </section>
+ <div class="foot">
+  <span>6 × 5 CLUSTER · CASCADE</span>
+  <button id="rulesBtn">SPIELREGELN</button>
+  <span>VIRTUELLE CREDITS</span>
+ </div>
+ <section class="rules" id="rules">
+  Verbundene Gruppen aus mindestens 8 gleichen Symbolen zahlen einen Gewinn.
+  Wild-Symbole ersetzen normale Symbole. Vier oder mehr Scatter-Symbole vergeben
+  10 Freispiele. Nach einem Gewinn verschwinden die Gewinnsymbole und neue Symbole
+  fallen nach. Der Multiplikator steigt während einer Gewinnkaskade bis maximal 5×.
+  Diese Demo verwendet einen einfachen, nicht zertifizierten Zufallsgenerator und
+  ist ausschließlich zum Testen mit virtuellen Credits gedacht.
+ </section>
 </main>
-<footer>VELTRON GAMING · BAD HABIT · DEMO VERSION</footer>
-
 <script>
-const symbols = [
-  {e:"🍒",v:1},
-  {e:"🎲",v:1},
-  {e:"💎",v:2},
-  {e:"💰",v:3},
-  {e:"👑",v:5},
-  {e:"🔥",v:7},
-  {e:"🃏",v:0,wild:true},
-  {e:"⭐",v:0,scatter:true}
-];
+const NS="http://www.w3.org/2000/svg";
+const types=["cherry","dice","diamond","cash","crown","flame","wild","scatter"];
+const pay={cherry:1,dice:1,diamond:2,cash:3,crown:5,flame:7};
 
-let balance=1000;
-let bet=10;
-let lastWin=0;
-let multiplier=1;
-let freeSpins=0;
-let autoplay=false;
-let busy=false;
-let board=[];
+function svgFor(type){
+ const s=document.createElementNS(NS,"svg");
+ s.setAttribute("viewBox","0 0 100 100");
+ const add=(tag,attrs)=>{
+  const e=document.createElementNS(NS,tag);
+  Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+  s.appendChild(e);
+  return e;
+ };
+ const grad=add("defs",{});
+ const lg=document.createElementNS(NS,"linearGradient");
+ lg.setAttribute("id","g"+type);
+ lg.setAttribute("x1","0");lg.setAttribute("y1","0");
+ lg.setAttribute("x2","1");lg.setAttribute("y2","1");
+ [["0%","#fff0c4"],["45%","#e7bd68"],["100%","#8b4b22"]].forEach(([o,c])=>{
+  const st=document.createElementNS(NS,"stop");
+  st.setAttribute("offset",o);st.setAttribute("stop-color",c);
+  lg.appendChild(st);
+ });
+ grad.appendChild(lg);
+ const gold="url(#g"+type+")";
 
-const grid=document.getElementById("grid");
-const message=document.getElementById("message");
-
-function randomSymbol(){
-  const r=Math.random();
-  if(r<0.035)return symbols[7];
-  if(r<0.105)return symbols[6];
-  const normal=symbols.slice(0,6);
-  return normal[Math.floor(Math.random()*normal.length)];
-}
-
-function makeBoard(){
-  return Array.from({length:30},randomSymbol);
-}
-
-function draw(winners=[]){
-  grid.innerHTML="";
-  board.forEach((s,i)=>{
-    const el=document.createElement("div");
-    el.className="cell";
-    if(s.wild)el.classList.add("wild");
-    if(s.scatter)el.classList.add("scatter");
-    if(winners.includes(i))el.classList.add("win");
-    el.textContent=s.e;
-    grid.appendChild(el);
+ if(type==="cherry"){
+  add("path",{d:"M48 43 Q39 18 27 19 M50 43 Q61 14 75 20",fill:"none",stroke:"#91b66a","stroke-width":5,"stroke-linecap":"round"});
+  add("path",{d:"M50 43 Q48 58 34 66 M50 43 Q55 57 68 65",fill:"none",stroke:"#8c6237","stroke-width":4});
+  [[34,68],[68,68]].forEach(([x,y])=>{
+   add("circle",{cx:x,cy:y,r:19,fill:"#c71932",stroke:"#ff7884","stroke-width":3});
+   add("ellipse",{cx:x-6,cy:y-7,rx:5,ry:8,fill:"#ffb3a5",opacity:.8});
   });
-  document.getElementById("balance").textContent=balance.toFixed(0);
-  document.getElementById("bet").textContent=bet;
-  document.getElementById("lastwin").textContent=lastWin.toFixed(0);
-  document.getElementById("multiplier").textContent=multiplier+"x";
+ }
+ if(type==="dice"){
+  add("rect",{x:17,y:17,width:66,height:66,rx:14,fill:"#eee9df",stroke:"#a89d91","stroke-width":4});
+  [[34,34],[66,34],[50,50],[34,66],[66,66]].forEach(([x,y])=>add("circle",{cx:x,cy:y,r:6,fill:"#b21b2b"}));
+ }
+ if(type==="diamond"){
+  add("path",{d:"M50 10 L82 39 50 89 18 39Z",fill:"#147f9f",stroke:"#a8edff","stroke-width":4});
+  add("path",{d:"M18 39H82L50 89Z",fill:"#42c7e9",opacity:.8});
+  add("path",{d:"M50 10L38 39 50 89 62 39Z",fill:"#d9faff",opacity:.75});
+ }
+ if(type==="cash"){
+  add("path",{d:"M27 27 Q20 17 31 12 L69 12 Q80 17 73 27 L82 76 Q50 91 18 76Z",fill:gold,stroke:"#ffe5a0","stroke-width":3});
+  add("path",{d:"M27 31H73",stroke:"#74421f","stroke-width":5});
+  add("circle",{cx:50,cy:56,r:17,fill:"#8c4c22",stroke:"#ffe4a0","stroke-width":3});
+  add("text",{x:50,y:64,"text-anchor":"middle","font-size":25,fill:"#ffe9b0","font-weight":"bold"}).textContent="$";
+ }
+ if(type==="crown"){
+  add("path",{d:"M13 35L33 51 50 18 67 51 87 35 79 80H21Z",fill:gold,stroke:"#ffe8a6","stroke-width":4,"stroke-linejoin":"round"});
+  add("path",{d:"M21 85H79",stroke:"#f5d88f","stroke-width":7,"stroke-linecap":"round"});
+  [13,50,87].forEach(x=>add("circle",{cx:x,cy:x===50?17:34,r:5,fill:"#fff0bc"}));
+ }
+ if(type==="flame"){
+  add("path",{d:"M52 8 Q72 34 62 47 Q82 42 79 65 Q75 91 49 91 Q20 89 22 62 Q23 45 42 27 Q37 50 49 53 Q62 37 52 8Z",fill:"#e72b35",stroke:"#ff9a52","stroke-width":4});
+  add("path",{d:"M50 48 Q65 65 54 81 Q39 86 37 69 Q38 59 50 48Z",fill:"#ffd16a"});
+ }
+ if(type==="wild"){
+  add("path",{d:"M50 8L61 30 86 33 68 51 73 77 50 65 27 77 32 51 14 33 39 30Z",fill:gold,stroke:"#fff0bd","stroke-width":3});
+  add("text",{x:50,y:56,"text-anchor":"middle","font-size":20,fill:"#542b19","font-weight":"1000"}).textContent="W";
+ }
+ if(type==="scatter"){
+  add("circle",{cx:50,cy:50,r:35,fill:"#4c101c",stroke:"#f1c36d","stroke-width":5});
+  add("circle",{cx:50,cy:50,r:25,fill:"none",stroke:"#f1c36d","stroke-width":2});
+  add("path",{d:"M50 22L57 43 79 50 57 57 50 79 43 57 21 50 43 43Z",fill:"#f1c36d"});
+  add("circle",{cx:50,cy:50,r:7,fill:"#fff1bd"});
+ }
+ return s;
 }
 
-function findClusters(){
-  const visited=new Set();
-  const clusters=[];
-  for(let i=0;i<30;i++){
-    const s=board[i];
-    if(visited.has(i)||s.wild||s.scatter)continue;
-    const stack=[i],group=[];
-    visited.add(i);
-    while(stack.length){
-      const p=stack.pop();
-      group.push(p);
-      const x=p%6,y=Math.floor(p/6);
-      const neighbors=[
-        x>0?p-1:-1,
-        x<5?p+1:-1,
-        y>0?p-6:-1,
-        y<4?p+6:-1
-      ];
-      for(const n of neighbors){
-        if(n<0||visited.has(n))continue;
-        if(board[n].e===s.e||board[n].wild){
-          visited.add(n);
-          stack.push(n);
-        }
-      }
+let balance=1000,bet=10,lastWin=0,multiplier=1,freeSpins=0,autoplay=false,busy=false,board=[];
+const $=id=>document.getElementById(id);
+const grid=$("grid"),message=$("message");
+const fmt=n=>Math.floor(n).toLocaleString("de-DE");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function pick(){
+ const r=Math.random();
+ if(r<.035)return "scatter";
+ if(r<.12)return "wild";
+ return types[Math.floor(Math.random()*6)];
+}
+function newBoard(){return Array.from({length:30},pick)}
+
+function draw(winners=[],fall=false){
+ grid.innerHTML="";
+ board.forEach((type,i)=>{
+  const tile=document.createElement("div");
+  tile.className="tile"+(type==="wild"?" wild":"")+
+   (type==="scatter"?" scatter":"")+
+   (winners.includes(i)?" win":"")+(fall?" fall":"");
+  tile.appendChild(svgFor(type));
+  grid.appendChild(tile);
+ });
+ $("balance").textContent=fmt(balance);
+ $("lastwin").textContent=fmt(lastWin);
+ $("multiplier").textContent=multiplier+"×";
+ $("bet").textContent=bet;
+}
+
+function clusters(){
+ const seen=new Set(),out=[];
+ for(let i=0;i<30;i++){
+  const t=board[i];
+  if(seen.has(i)||t==="wild"||t==="scatter")continue;
+  const stack=[i],group=[];
+  seen.add(i);
+  while(stack.length){
+   const p=stack.pop();
+   group.push(p);
+   const x=p%6,y=Math.floor(p/6);
+   const ns=[x?p-1:-1,x<5?p+1:-1,y?p-6:-1,y<4?p+6:-1];
+   for(const n of ns){
+    if(n>=0&&!seen.has(n)&&(board[n]===t||board[n]==="wild")){
+     seen.add(n);stack.push(n);
     }
-    if(group.length>=8)clusters.push({cells:group,value:s.v});
+   }
   }
-  return clusters;
+  if(group.length>=8)out.push({cells:group,type:t});
+ }
+ return out;
 }
 
-function scatterCount(){
-  return board.filter(s=>s.scatter).length;
-}
-
-function updateMessage(t){
-  message.textContent=t;
-}
-
-function delay(ms){
-  return new Promise(resolve=>setTimeout(resolve,ms));
-}
+function say(t){message.textContent=t}
 
 async function play(){
-  if(busy)return;
-  if(freeSpins<=0&&balance<bet){
-    updateMessage("NICHT GENUG CREDITS!");
-    return;
-  }
-  busy=true;
-  document.getElementById("spin").disabled=true;
-  lastWin=0;
-  multiplier=1;
+ if(busy)return;
+ if(freeSpins<=0&&balance<bet){say("NICHT GENUG DEMO-CREDITS.");return}
+ busy=true;
+ $("spin").disabled=true;
+ lastWin=0;
+ multiplier=1;
 
-  if(freeSpins>0){
-    freeSpins--;
-    updateMessage("FREISPIEL! LET'S GO!");
-  }else{
-    balance-=bet;
-    updateMessage("GOOD LUCK...");
-  }
+ if(freeSpins>0){
+  freeSpins--;
+  say("FREISPIEL — LET'S GO!");
+ }else{
+  balance-=bet;
+  say("BAD HABIT IS IN THE HOUSE…");
+ }
 
-  board=makeBoard();
-  draw();
-  await delay(350);
+ board=newBoard();
+ draw([],true);
+ await sleep(450);
 
-  const scatters=scatterCount();
-  if(scatters>=4){
-    freeSpins+=10;
-    updateMessage("🔥 "+scatters+" SCATTER! +10 FREISPIELE!");
-    await delay(800);
-  }
+ const sc=board.filter(x=>x==="scatter").length;
+ if(sc>=4){
+  freeSpins+=10;
+  say("★ "+sc+" SCATTER — 10 FREISPIELE!");
+  await sleep(750);
+ }
 
-  let cascades=0;
-  while(cascades<8){
-    const clusters=findClusters();
-    if(!clusters.length)break;
+ let cascade=0;
+ while(cascade<8){
+  const found=clusters();
+  if(!found.length)break;
 
-    const winners=[...new Set(clusters.flatMap(c=>c.cells))];
-    let win=0;
-    for(const c of clusters){
-      win+=c.cells.length*c.value*bet/10;
-    }
-    win*=multiplier;
-    lastWin+=win;
-    balance+=win;
+  const hits=[...new Set(found.flatMap(c=>c.cells))];
+  let win=0;
+  found.forEach(c=>win+=c.cells.length*pay[c.type]*bet/10);
+  win*=multiplier;
+  lastWin+=win;
+  balance+=win;
 
-    draw(winners);
-    updateMessage("GEWINN: "+win.toFixed(0)+" CREDITS · KASKADE "+(cascades+1));
-    await delay(650);
+  draw(hits);
+  say("GEWINN +"+fmt(win)+" CREDITS · KASKADE "+(cascade+1));
+  await sleep(650);
 
-    const removed=new Set(winners);
-    const next=[];
-    for(let x=0;x<6;x++){
-      const column=[];
-      for(let y=4;y>=0;y--){
-        const i=y*6+x;
-        if(!removed.has(i))column.push(board[i]);
-      }
-      while(column.length<5)column.push(randomSymbol());
-      next.push(column.reverse());
-    }
-    board=[];
-    for(let y=0;y<5;y++){
-      for(let x=0;x<6;x++){
-        board.push(next[x][y]);
-      }
-    }
-    cascades++;
-    multiplier=Math.min(5,multiplier+1);
-    draw();
-    await delay(350);
+  const gone=new Set(hits),cols=[];
+  for(let x=0;x<6;x++){
+   const col=[];
+   for(let y=4;y>=0;y--){
+    const i=y*6+x;
+    if(!gone.has(i))col.push(board[i]);
+   }
+   while(col.length<5)col.push(pick());
+   cols.push(col.reverse());
   }
 
-  if(lastWin>0){
-    updateMessage("BIG WIN! +"+lastWin.toFixed(0)+" CREDITS");
-  }else{
-    updateMessage(freeSpins>0?"WEITER GEHT'S! FREISPIELE: "+freeSpins:"KEIN GEWINN. NOCH EIN SPIN?");
+  board=[];
+  for(let y=0;y<5;y++){
+   for(let x=0;x<6;x++)board.push(cols[x][y]);
   }
+  cascade++;
+  multiplier=Math.min(5,multiplier+1);
+  draw([],true);
+  await sleep(370);
+ }
 
-  draw();
-  busy=false;
-  document.getElementById("spin").disabled=false;
+ if(lastWin){
+  say("BIG WIN · +"+fmt(lastWin)+" CREDITS"+(freeSpins?" · "+freeSpins+" FREISPIELE ÜBRIG":""));
+ }else{
+  say(freeSpins?"FREISPIELE ÜBRIG: "+freeSpins:"KEIN GEWINN — NOCH EIN SPIN?");
+ }
 
-  if(autoplay){
-    if(balance>=bet||freeSpins>0){
-      setTimeout(play,900);
-    }else{
-      autoplay=false;
-      document.getElementById("auto").textContent="AUTOPLAY: AUS";
-    }
+ draw();
+ busy=false;
+ $("spin").disabled=false;
+
+ if(autoplay){
+  if(balance>=bet||freeSpins>0)setTimeout(play,850);
+  else{
+   autoplay=false;
+   $("auto").textContent="AUTOPLAY: AUS";
   }
+ }
 }
 
-document.getElementById("spin").addEventListener("click",play);
-
-document.getElementById("minus").addEventListener("click",()=>{
-  if(!busy)bet=Math.max(1,bet-5);
-  draw();
+$("spin").addEventListener("click",play);
+$("minus").addEventListener("click",()=>{
+ if(!busy){bet=Math.max(1,bet-5);draw()}
+});
+$("plus").addEventListener("click",()=>{
+ if(!busy){bet=Math.min(100,bet+5);draw()}
+});
+$("reset").addEventListener("click",()=>{
+ if(busy)return;
+ balance=1000;freeSpins=0;lastWin=0;multiplier=1;autoplay=false;
+ $("auto").textContent="AUTOPLAY: AUS";
+ say("DEMO-CREDITS ZURÜCKGESETZT.");
+ draw();
+});
+$("auto").addEventListener("click",()=>{
+ autoplay=!autoplay;
+ $("auto").textContent="AUTOPLAY: "+(autoplay?"AN":"AUS");
+ if(autoplay&&!busy)play();
+});
+$("rulesBtn").addEventListener("click",()=>{
+ $("rules").classList.toggle("show");
 });
 
-document.getElementById("plus").addEventListener("click",()=>{
-  if(!busy)bet=Math.min(100,bet+5);
-  draw();
-});
-
-document.getElementById("reset").addEventListener("click",()=>{
-  if(busy)return;
-  balance=1000;
-  freeSpins=0;
-  lastWin=0;
-  autoplay=false;
-  document.getElementById("auto").textContent="AUTOPLAY: AUS";
-  updateMessage("CREDITS ZURÜCKGESETZT");
-  draw();
-});
-
-document.getElementById("auto").addEventListener("click",()=>{
-  autoplay=!autoplay;
-  document.getElementById("auto").textContent=
-    "AUTOPLAY: "+(autoplay?"AN":"AUS");
-  if(autoplay&&!busy)play();
-});
-
-board=makeBoard();
+board=newBoard();
 draw();
 </script>
 </body>
