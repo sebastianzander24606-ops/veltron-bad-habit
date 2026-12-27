@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAD HABIT | VELTRON GAMING</title>
+<style>
+:root {
+  --red:#ed252e;
+  --gold:#e5b94f;
+  --black:#09090d;
+  --panel:#17171f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#351015 0%,#111016 48%,#050507 100%);
+  color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  text-align:center;
+}
+header{padding:22px 10px 12px}
+.brand{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:5px;
+  font-weight:bold;
+}
+h1{
+  margin:7px 0 0;
+  font-size:clamp(38px,10vw,62px);
+  font-weight:1000;
+  font-style:italic;
+  letter-spacing:2px;
+  color:#fff;
+  text-shadow:3px 3px 0 #9c111b,0 0 25px #e5223266;
+}
+.subtitle{
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-top:4px;
+}
+.game{
+  max-width:540px;
+  margin:12px auto;
+  padding:12px;
+}
+.stats{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
+}
+.stat{
+  flex:1;
+  background:#17171f;
+  border:1px solid #49404a;
+  border-radius:10px;
+  padding:10px 4px;
+}
+.stat small{
+  display:block;
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.stat strong{
+  display:block;
+  color:var(--gold);
+  font-size:18px;
+  margin-top:5px;
+}
+.machine{
+  padding:9px;
+  border:3px solid #9b2530;
+  border-radius:15px;
+  background:linear-gradient(145deg,#2c1017,#08080c 65%);
+  box-shadow:0 0 25px #e21c3033,inset 0 0 20px #000;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:5px;
+}
+.cell{
+  aspect-ratio:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:linear-gradient(145deg,#302b32,#15131a);
+  border:1px solid #51434a;
+  font-size:clamp(23px,6.5vw,36px);
+  box-shadow:inset 0 0 8px #000;
+  transition:transform .2s,opacity .2s;
+}
+.cell.win{
+  background:linear-gradient(145deg,#6a171e,#271016);
+  border:2px solid var(--gold);
+  transform:scale(.94);
+  box-shadow:0 0 15px #e7b94f99;
+}
+.cell.wild{color:var(--gold)}
+.cell.scatter{color:#ff5555}
+.message{
+  min-height:42px;
+  padding:13px 5px 5px;
+  color:var(--gold);
+  font-size:14px;
+  font-weight:bold;
+}
+.controls{
+  margin-top:14px;
+  padding:14px;
+  border-radius:13px;
+  background:#17171f;
+  border:1px solid #39333b;
+}
+.betrow{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  margin-bottom:13px;
+}
+.betrow button{
+  width:40px;
+  height:36px;
+  border-radius:8px;
+  border:1px solid #62505a;
+  color:white;
+  background:#29232b;
+  font-size:20px;
+}
+.betvalue{
+  min-width:90px;
+  color:var(--gold);
+  font-weight:bold;
+}
+.spin{
+  width:100%;
+  border:0;
+  border-radius:11px;
+  padding:17px;
+  background:linear-gradient(180deg,#f04443,#a70f20);
+  color:white;
+  font-size:20px;
+  font-weight:1000;
+  letter-spacing:2px;
+  box-shadow:0 5px 0 #680b17,0 0 18px #ed252e55;
+}
+.spin:disabled{opacity:.5}
+.secondary{
+  margin-top:12px;
+  display:flex;
+  gap:8px;
+}
+.secondary button{
+  flex:1;
+  background:#29232b;
+  border:1px solid #55434b;
+  color:white;
+  border-radius:8px;
+  padding:11px 5px;
+}
+.rules{
+  color:#aaa;
+  font-size:11px;
+  line-height:1.6;
+  margin:18px 5px;
+}
+footer{
+  color:#665d61;
+  font-size:10px;
+  letter-spacing:2px;
+  padding:12px;
+}
+@keyframes pulse{
+  50%{box-shadow:0 0 25px #e5b94f99}
+}
+.cell.win{animation:pulse .5s infinite}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">VELTRON GAMING PRESENTS</div>
+  <h1>BAD HABIT</h1>
+  <div class="subtitle">PLAY DIRTY. WIN BIG.</div>
+</header>
+
+<main class="game">
+  <section class="stats">
+    <div class="stat">
+      <small>BALANCE</small>
+      <strong id="balance">1000</strong>
+    </div>
+    <div class="stat">
+      <small>LAST WIN</small>
+      <strong id="lastwin">0</strong>
+    </div>
+    <div class="stat">
+      <small>MULTIPLIER</small>
+      <strong id="multiplier">1x</strong>
+    </div>
+  </section>
+
+  <section class="machine">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <div class="message" id="message">BEREIT FÜR BAD HABIT?</div>
+
+  <section class="controls">
+    <div class="betrow">
+      <button id="minus">−</button>
+      <div class="betvalue">BET: <span id="bet">10</span></div>
+      <button id="plus">+</button>
+    </div>
+    <button class="spin" id="spin">SPIN</button>
+    <div class="secondary">
+      <button id="auto">AUTOPLAY: AUS</button>
+      <button id="reset">RESET CREDITS</button>
+    </div>
+  </section>
+
+  <div class="rules">
+    6 × 5 CLUSTER SLOT · 8 ODER MEHR GLEICHE SYMBOLE GEWINNEN.<br>
+    WILD ersetzt normale Symbole. 4 SCATTER lösen Freispiele aus.<br>
+    Gewinne werden durch Kaskaden weitergespielt.<br>
+    <b>Nur virtuelle Credits. Keine Echtgeldfunktion.</b>
+  </div>
+</main>
+<footer>VELTRON GAMING · BAD HABIT · DEMO VERSION</footer>
+
+<script>
+const symbols = [
+  {e:"🍒",v:1},
+  {e:"🎲",v:1},
+  {e:"💎",v:2},
+  {e:"💰",v:3},
+  {e:"👑",v:5},
+  {e:"🔥",v:7},
+  {e:"🃏",v:0,wild:true},
+  {e:"⭐",v:0,scatter:true}
+];
+
+let balance=1000;
+let bet=10;
+let lastWin=0;
+let multiplier=1;
+let freeSpins=0;
+let autoplay=false;
+let busy=false;
+let board=[];
+
+const grid=document.getElementById("grid");
+const message=document.getElementById("message");
+
+function randomSymbol(){
+  const r=Math.random();
+  if(r<0.035)return symbols[7];
+  if(r<0.105)return symbols[6];
+  const normal=symbols.slice(0,6);
+  return normal[Math.floor(Math.random()*normal.length)];
+}
+
+function makeBoard(){
+  return Array.from({length:30},randomSymbol);
+}
+
+function draw(winners=[]){
+  grid.innerHTML="";
+  board.forEach((s,i)=>{
+    const el=document.createElement("div");
+    el.className="cell";
+    if(s.wild)el.classList.add("wild");
+    if(s.scatter)el.classList.add("scatter");
+    if(winners.includes(i))el.classList.add("win");
+    el.textContent=s.e;
+    grid.appendChild(el);
+  });
+  document.getElementById("balance").textContent=balance.toFixed(0);
+  document.getElementById("bet").textContent=bet;
+  document.getElementById("lastwin").textContent=lastWin.toFixed(0);
+  document.getElementById("multiplier").textContent=multiplier+"x";
+}
+
+function findClusters(){
+  const visited=new Set();
+  const clusters=[];
+  for(let i=0;i<30;i++){
+    const s=board[i];
+    if(visited.has(i)||s.wild||s.scatter)continue;
+    const stack=[i],group=[];
+    visited.add(i);
+    while(stack.length){
+      const p=stack.pop();
+      group.push(p);
+      const x=p%6,y=Math.floor(p/6);
+      const neighbors=[
+        x>0?p-1:-1,
+        x<5?p+1:-1,
+        y>0?p-6:-1,
+        y<4?p+6:-1
+      ];
+      for(const n of neighbors){
+        if(n<0||visited.has(n))continue;
+        if(board[n].e===s.e||board[n].wild){
+          visited.add(n);
+          stack.push(n);
+        }
+      }
+    }
+    if(group.length>=8)clusters.push({cells:group,value:s.v});
+  }
+  return clusters;
+}
+
+function scatterCount(){
+  return board.filter(s=>s.scatter).length;
+}
+
+function updateMessage(t){
+  message.textContent=t;
+}
+
+function delay(ms){
+  return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+async function play(){
+  if(busy)return;
+  if(freeSpins<=0&&balance<bet){
+    updateMessage("NICHT GENUG CREDITS!");
+    return;
+  }
+  busy=true;
+  document.getElementById("spin").disabled=true;
+  lastWin=0;
+  multiplier=1;
+
+  if(freeSpins>0){
+    freeSpins--;
+    updateMessage("FREISPIEL! LET'S GO!");
+  }else{
+    balance-=bet;
+    updateMessage("GOOD LUCK...");
+  }
+
+  board=makeBoard();
+  draw();
+  await delay(350);
+
+  const scatters=scatterCount();
+  if(scatters>=4){
+    freeSpins+=10;
+    updateMessage("🔥 "+scatters+" SCATTER! +10 FREISPIELE!");
+    await delay(800);
+  }
+
+  let cascades=0;
+  while(cascades<8){
+    const clusters=findClusters();
+    if(!clusters.length)break;
+
+    const winners=[...new Set(clusters.flatMap(c=>c.cells))];
+    let win=0;
+    for(const c of clusters){
+      win+=c.cells.length*c.value*bet/10;
+    }
+    win*=multiplier;
+    lastWin+=win;
+    balance+=win;
+
+    draw(winners);
+    updateMessage("GEWINN: "+win.toFixed(0)+" CREDITS · KASKADE "+(cascades+1));
+    await delay(650);
+
+    const removed=new Set(winners);
+    const next=[];
+    for(let x=0;x<6;x++){
+      const column=[];
+      for(let y=4;y>=0;y--){
+        const i=y*6+x;
+        if(!removed.has(i))column.push(board[i]);
+      }
+      while(column.length<5)column.push(randomSymbol());
+      next.push(column.reverse());
+    }
+    board=[];
+    for(let y=0;y<5;y++){
+      for(let x=0;x<6;x++){
+        board.push(next[x][y]);
+      }
+    }
+    cascades++;
+    multiplier=Math.min(5,multiplier+1);
+    draw();
+    await delay(350);
+  }
+
+  if(lastWin>0){
+    updateMessage("BIG WIN! +"+lastWin.toFixed(0)+" CREDITS");
+  }else{
+    updateMessage(freeSpins>0?"WEITER GEHT'S! FREISPIELE: "+freeSpins:"KEIN GEWINN. NOCH EIN SPIN?");
+  }
+
+  draw();
+  busy=false;
+  document.getElementById("spin").disabled=false;
+
+  if(autoplay){
+    if(balance>=bet||freeSpins>0){
+      setTimeout(play,900);
+    }else{
+      autoplay=false;
+      document.getElementById("auto").textContent="AUTOPLAY: AUS";
+    }
+  }
+}
+
+document.getElementById("spin").addEventListener("click",play);
+
+document.getElementById("minus").addEventListener("click",()=>{
+  if(!busy)bet=Math.max(1,bet-5);
+  draw();
+});
+
+document.getElementById("plus").addEventListener("click",()=>{
+  if(!busy)bet=Math.min(100,bet+5);
+  draw();
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  if(busy)return;
+  balance=1000;
+  freeSpins=0;
+  lastWin=0;
+  autoplay=false;
+  document.getElementById("auto").textContent="AUTOPLAY: AUS";
+  updateMessage("CREDITS ZURÜCKGESETZT");
+  draw();
+});
+
+document.getElementById("auto").addEventListener("click",()=>{
+  autoplay=!autoplay;
+  document.getElementById("auto").textContent=
+    "AUTOPLAY: "+(autoplay?"AN":"AUS");
+  if(autoplay&&!busy)play();
+});
+
+board=makeBoard();
+draw();
+</script>
+</body>
+</html>
